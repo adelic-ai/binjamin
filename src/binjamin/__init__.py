@@ -45,7 +45,32 @@ from .methods import (
     bin,
 )
 
+from .coordinates import (
+    Coordinate,
+    factorize,
+    to_int,
+    divisors,
+    lattice_members,
+    smallest_divisor_gte,
+    vec_add,
+    vec_sub,
+    vec_le,
+    vec_min,
+    vec_max,
+    set_factorization_backend,
+    clear_factorization_cache,
+    factorization_cache_size,
+)
+
+from .lattice import (
+    LatticeGeometry,
+    lattice,
+    grain_from_orders,
+    suggest_cbin,
+)
+
 __all__ = [
+    # Bin width estimation
     "auto",
     "freedman_diaconis",
     "scott",
@@ -58,4 +83,24 @@ __all__ = [
     "gcd_interval",
     "bayesian_blocks",
     "bin",
+    # Coordinates
+    "Coordinate",
+    "factorize",
+    "to_int",
+    "divisors",
+    "lattice_members",
+    "smallest_divisor_gte",
+    "vec_add",
+    "vec_sub",
+    "vec_le",
+    "vec_min",
+    "vec_max",
+    "set_factorization_backend",
+    "clear_factorization_cache",
+    "factorization_cache_size",
+    # Lattice geometry
+    "LatticeGeometry",
+    "lattice",
+    "grain_from_orders",
+    "suggest_cbin",
 ]
