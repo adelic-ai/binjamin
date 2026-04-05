@@ -1,13 +1,13 @@
 [project]
 name = "binjamin"
-version = "0.1.0"
-description = "Bin width estimation — all major methods in one place"
+version = "0.2.0"
+description = "Bin width estimation and lattice geometry — from data to measurement space"
 readme = "README.md"
 license = { text = "MIT" }
 authors = [
     { name = "Shun Richard Honda", email = "shun.honda@adelic.org" }
 ]
-keywords = ["binning", "histogram", "bin-width", "freedman-diaconis", "bayesian-blocks"]
+keywords = ["binning", "histogram", "bin-width", "lattice", "factorization", "p-adic", "multiscale", "freedman-diaconis", "bayesian-blocks"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
