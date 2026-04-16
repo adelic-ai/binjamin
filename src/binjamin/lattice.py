@@ -113,10 +113,12 @@ def grain_from_orders(
 
 def suggest_cbin(grain: int, windows: Sequence[int]) -> int:
     """
-    Suggest the finest cbin >= grain that divides all windows.
+    Suggest cbin: the coarsest bin that divides all windows and is >= grain.
 
     cbin must divide every w, so it must divide gcd(windows).
-    Returns the smallest divisor of gcd(windows) that is >= grain.
+    Returns gcd(windows) when it is >= grain (the coarsest valid choice).
+    Falls back to the largest divisor of gcd(windows) that is >= grain
+    only when gcd(windows) < grain.
 
     Parameters
     ----------
@@ -132,13 +134,23 @@ def suggest_cbin(grain: int, windows: Sequence[int]) -> int:
     if not windows:
         raise ValueError("windows must be non-empty")
     common = reduce(gcd, windows)
-    for d in divisors(common):
+
+    if common >= grain:
+        # GCD divides all windows and is >= grain — use it directly.
+        # This is the coarsest valid cbin.
+        return common
+
+    # gcd(W) < grain: windows are finer than data supports.
+    # Return the largest divisor of common that is >= grain,
+    # or common itself with a warning if none exists.
+    divs = divisors(common)
+    for d in reversed(divs):
         if d >= grain:
             return d
-    # gcd(W) < grain: windows are finer than data supports
+
     import warnings
     warnings.warn(
-        f"Finest commensurable cbin ({common}) is finer than "
+        f"GCD of windows ({common}) is finer than "
         f"grain ({grain}). Analysis resolution exceeds "
         f"what the data supports.",
         stacklevel=2,
