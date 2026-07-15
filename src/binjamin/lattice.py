@@ -28,7 +28,6 @@ import numpy as np
 
 from .coordinates import (
     Coordinate,
-    divisors,
     factorize,
     lattice_members,
     smallest_divisor_gte,
@@ -117,8 +116,8 @@ def suggest_cbin(grain: int, windows: Sequence[int]) -> int:
 
     cbin must divide every w, so it must divide gcd(windows).
     Returns gcd(windows) when it is >= grain (the coarsest valid choice).
-    Falls back to the largest divisor of gcd(windows) that is >= grain
-    only when gcd(windows) < grain.
+    When gcd(windows) < grain no valid cbin exists — every divisor of the
+    gcd is <= the gcd, hence < grain — so it warns and returns gcd(windows).
 
     Parameters
     ----------
@@ -140,14 +139,9 @@ def suggest_cbin(grain: int, windows: Sequence[int]) -> int:
         # This is the coarsest valid cbin.
         return common
 
-    # gcd(W) < grain: windows are finer than data supports.
-    # Return the largest divisor of common that is >= grain,
-    # or common itself with a warning if none exists.
-    divs = divisors(common)
-    for d in reversed(divs):
-        if d >= grain:
-            return d
-
+    # gcd(windows) < grain: every common bin divides the gcd, so every one is
+    # <= gcd < grain. No bin >= grain divides all windows — return gcd (the
+    # coarsest available) with a warning.
     import warnings
     warnings.warn(
         f"GCD of windows ({common}) is finer than "
