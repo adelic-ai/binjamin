@@ -1,6 +1,6 @@
 [project]
 name = "binjamin"
-version = "0.2.0"
+version = "0.2.1"
 description = "Bin width estimation and lattice geometry — from data to measurement space"
 readme = "README.md"
 license = { text = "MIT" }
