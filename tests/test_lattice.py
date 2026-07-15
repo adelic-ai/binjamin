@@ -81,15 +81,21 @@ def test_vec_max():
 # ---------------------------------------------------------------------------
 
 def test_suggest_cbin_basic():
-    assert suggest_cbin(60, [3600, 86400]) == 60
+    # gcd(3600, 86400) = 3600, which clears grain 60 -> cbin = gcd (the coarsest valid bin)
+    assert suggest_cbin(60, [3600, 86400]) == 3600
 
 def test_suggest_cbin_grain_1():
-    # gcd(256, 1024) = 256, smallest divisor >= 1 is 1
-    assert suggest_cbin(1, [256, 1024]) == 1
+    # gcd(256, 1024) = 256, which clears grain 1 -> cbin = gcd; grain 1 stays as zoom potential
+    assert suggest_cbin(1, [256, 1024]) == 256
 
-def test_suggest_cbin_snap():
-    # gcd(3600, 86400) = 3600, smallest divisor >= 7 is 8
-    assert suggest_cbin(7, [3600, 86400]) == 8
+def test_suggest_cbin_grain_below_gcd():
+    # grain 7 < gcd 3600: the gcd already clears the floor, so cbin = gcd (nothing to snap)
+    assert suggest_cbin(7, [3600, 86400]) == 3600
+
+def test_suggest_cbin_gcd_below_grain_warns():
+    # gcd(60, 90) = 30 < grain 50: no common bin is as coarse as the floor -> warn, return gcd
+    with pytest.warns(UserWarning):
+        assert suggest_cbin(50, [60, 90]) == 30
 
 
 # ---------------------------------------------------------------------------
